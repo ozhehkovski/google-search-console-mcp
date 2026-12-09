@@ -4,6 +4,14 @@
  * Unlike Search Console itself, data is kept forever: history grows beyond 16 months.
  */
 export const SCHEMA: string[] = [
+  `CREATE TABLE IF NOT EXISTS gsc_ai_day (
+    site String, gsc_date Date, search_type LowCardinality(String),
+    total_json String, overall_json String, pages_json String, countries_json String, devices_json String,
+    loaded_at DateTime64(3) DEFAULT now64(3)
+  ) ENGINE = ReplacingMergeTree(loaded_at)
+  PARTITION BY toYYYYMM(gsc_date)
+  ORDER BY (site, search_type, gsc_date)`,
+
   `CREATE TABLE IF NOT EXISTS gsc_raw (
     site        LowCardinality(String),
     gsc_date    Date,
