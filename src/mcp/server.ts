@@ -1,6 +1,7 @@
 import {McpServer} from "@modelcontextprotocol/sdk/server/mcp.js";
 import {registerPrompts} from "./prompts";
 import {registerTools} from "./tools";
+import {registerAiTools} from "./ai-tools";
 
 export const SERVER_NAME = "google-search-console";
 export const SERVER_VERSION = "1.0.0";
@@ -17,5 +18,6 @@ export function createMcpServer(): McpServer {
   );
   registerTools(server);
   registerPrompts(server);
+  registerAiTools(server);
   return server;
 }

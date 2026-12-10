@@ -125,6 +125,20 @@ claude mcp add --transport http search-console http://localhost:3333/mcp
 If you expose the server beyond localhost, set `MCP_AUTH_TOKEN` and send `Authorization: Bearer <token>`
 (for Claude Code: `--header "Authorization: Bearer <token>"`).
 
+## Google AI Search analytics (opt-in preview)
+
+Google announced the `generativeAi` Search Analytics scope on December 9, 2026.
+Set `GSC_AI_SEARCH_ENABLED=true` after verifying an authorized request with your read-only service account.
+AI Overviews and AI Mode are reported together; query and position data are not included. Historical data begins May 18, 2026. AI facts are stored separately and never added to overall SEO clicks.
+
+Preview tools: `get_ai_search_overview`, `get_ai_top_pages`, `find_ai_growing_pages`, `find_ai_decaying_pages`, `find_new_ai_pages` (unmatched prior rows, not proof of newly appearing), `analyze_ai_page`, `compare_ai_vs_search`, `find_ai_opportunities`, `generate_ai_search_report`, `get_ai_search_status`, `get_ai_content_groups`, and `get_platform_performance`. Five AI prompts are included. The demo site returns explicitly synthetic AI data.
+
+The live report queries Google directly; the historical backfill runs separately and is bounded by the daily import budget. An empty response is not a measured zero. Page and property totals can differ.
+
+Official announcement: https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms
+
+Hosted setup video: https://www.youtube.com/watch?v=cWZ2utatOQI (existing tutorial, not an AI preview demonstration).
+
 ## MCP tools
 
 | Tool | Answers the question |

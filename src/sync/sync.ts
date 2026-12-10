@@ -16,6 +16,7 @@ import {GscApiError} from "../google/errors";
 import {inspectUrl, listSites, querySearchAnalytics, type GscSite} from "../google/gsc";
 import {normalizeSiteRef} from "../google/property";
 import {buildDayFacts} from "./day-facts";
+import {syncAiHistory} from "./ai-search";
 import {isFinalEmptyDay, planDays} from "./plan";
 
 export type SiteSyncState = {
@@ -188,8 +189,11 @@ export async function runSync(options: {site?: string} = {}): Promise<void> {
       const state: SiteSyncState = {status: "running", daysPlanned: 0, daysDone: 0, error: null, finishedAt: null, inspected: 0};
       syncState.sites.set(siteUrl, state);
       try {
-        await syncSiteData(siteUrl, state);
-        await syncInspections(siteUrl, state);
+        if (!siteUrl.startsWith("sc-creator-profile:")) {
+          await syncSiteData(siteUrl, state);
+          await syncInspections(siteUrl, state);
+        }
+        try { await syncAiHistory(siteUrl); } catch (error) { log("AI history sync failed; SEO data is unaffected"); }
         state.status = "done";
         log(`${siteUrl}: ${state.daysDone} day(s) imported, ${state.inspected} URL(s) inspected`);
       } catch (error) {

@@ -26,6 +26,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Start the stack with demo data
         run: |
+          printf 'GSC_AI_SEARCH_ENABLED=true\n' > .env
           docker compose up -d --build --wait
           docker compose exec -T gsc-mcp node dist/index.js demo
       - uses: pnpm/action-setup@v4
@@ -36,5 +37,9 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: MCP smoke test
         run: node scripts/smoke.mjs http://localhost:3333/mcp explain_traffic_change '{}'
+      - name: AI Search MCP smoke test
+        run: |
+          result=$(node scripts/smoke.mjs http://localhost:3333/mcp get_ai_search_overview '{"site":"sc-domain:demo-store.example"}')
+          printf '%s\n' "$result" | grep -F 'SYNTHETIC DEMO:'
       - if: failure()
         run: docker compose logs
